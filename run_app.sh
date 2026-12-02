@@ -14,19 +14,29 @@ echo "============================================================"
 echo "🚀 Starting E-Commerce Intelligence Engine (E-CIE)..."
 echo "============================================================"
 
-# 1. Check or set up a clean host virtual environment
-if [ ! -d "host_env" ]; then
+# 1. Determine active working Python environment
+PYTHON_BIN=""
+if [ -f "host_env/bin/python" ] && host_env/bin/python -c "import streamlit" 2>/dev/null; then
+    PYTHON_BIN="host_env/bin/python"
+elif [ -f ".venv/bin/python3" ] && .venv/bin/python3 -c "import streamlit" 2>/dev/null; then
+    PYTHON_BIN=".venv/bin/python3"
+elif [ -f ".venv/bin/python" ] && .venv/bin/python -c "import streamlit" 2>/dev/null; then
+    PYTHON_BIN=".venv/bin/python"
+elif command -v python3 >/dev/null 2>&1 && python3 -c "import streamlit" 2>/dev/null; then
+    PYTHON_BIN="$(command -v python3)"
+else
     echo "📦 Setting up local environment for your computer (host_env)..."
     python3 -m venv host_env
     echo "⬇️  Installing required packages (one-time setup, takes ~30-45s)..."
     host_env/bin/pip install --upgrade pip
     host_env/bin/pip install -r requirements.txt
+    PYTHON_BIN="host_env/bin/python"
     echo "✅ Setup complete!"
 fi
 
 # 2. Check PostgreSQL connection
 echo "🔍 Checking database connection..."
-host_env/bin/python -c "
+"$PYTHON_BIN" -c "
 import psycopg2, os
 from dotenv import load_dotenv
 load_dotenv()
@@ -52,4 +62,4 @@ echo "   Press Ctrl + C in this terminal to stop the app."
 echo "============================================================"
 echo ""
 
-host_env/bin/streamlit run app/streamlit_app.py --server.port=8501 --server.address=0.0.0.0
+"$PYTHON_BIN" -m streamlit run app/streamlit_app.py --server.port=8501 --server.address=0.0.0.0

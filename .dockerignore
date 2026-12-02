@@ -1,0 +1,37 @@
+# Version control & CI
+.git
+.gitignore
+.github
+
+# Virtual environments & caches
+.venv
+venv
+host_env
+env
+ENV
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.ipynb_checkpoints
+
+# Large raw datasets & local experiment artifacts (not needed for app runtime)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+experiments/
+mlruns/
+*.db
+*.log
+
+# Local secrets & docs/notebooks/tests
+.env
+.env.local
+*.pem
+*.key
+docs/
+notebooks/
+tests/
+scripts/
+run_app.sh
+README.md
